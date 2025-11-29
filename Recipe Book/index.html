@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Recipe Book</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+
+</head>
+
+<body class='bg-gray-100 p-6'>
+    <!-- RECIPE BOOK START -->
+    <div class='max-w-4xl mx-auto'>
+        <h1 class='text-3xl font-bold text-center mb-4'>Recipe Book</h1>
+        <div class='bg-white p-4 rounded shadow mb-4'>
+            <input id='recipeName' type='text' placeholder='Recipe Name' class='border p-2 w-full mb-2 rounded'>
+            <input id='cuisine' type='text' placeholder='Cuisine' class='border p-2 w-full mb-2 rounded'>
+            <textarea id='ingredients' placeholder='Ingredients' class='border p-2 w-full mb-2 rounded'></textarea>
+            <textarea id='instructions' placeholder='Instructions' class='border p-2 w-full mb-2 rounded'></textarea>
+            <button onclick='addRecipe()' class='bg-blue-500 text-white px-4 py-2 rounded w-full'>Add Recipe</button>
+        </div>
+        <input id='search' type='text' placeholder='Search recipes...' oninput='renderRecipes()'
+            class='border p-2 w-full mb-4 rounded'>
+        <select id='filterCuisine' class='border p-2 w-full mb-4 rounded' onchange='renderRecipes()'>
+            <option value=''>All Cuisines</option>
+        </select>
+        <div id='recipesContainer' class='grid md:grid-cols-2 gap-4'></div>
+    </div>
+    <!-- RECIPE BOOK END -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
